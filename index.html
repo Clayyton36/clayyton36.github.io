@@ -1,0 +1,703 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Clayton Andrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1ECDE;
+    --paper-raised:#E7DFC9;
+    --ink:#2B2620;
+    --ink-soft:#5B5346;
+    --line:#C9BEA0;
+    --accent:#C97A22;
+    --stamp:#A3402C;
+    --steel:#3E6C7A;
+    --steel-soft:rgba(62,108,122,.13);
+    --accent-soft:rgba(201,122,34,.15);
+    --stamp-soft:rgba(163,64,44,.12);
+    --shadow:rgba(43,38,32,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1B1713;
+      --paper-raised:#241F19;
+      --ink:#EFE7D6;
+      --ink-soft:#B9AD97;
+      --line:#4A4033;
+      --accent:#E0954B;
+      --stamp:#E27C61;
+      --steel:#82B6C4;
+      --steel-soft:rgba(130,182,196,.16);
+      --accent-soft:rgba(224,149,75,.18);
+      --stamp-soft:rgba(226,124,97,.16);
+      --shadow:rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1B1713;
+    --paper-raised:#241F19;
+    --ink:#EFE7D6;
+    --ink-soft:#B9AD97;
+    --line:#4A4033;
+    --accent:#E0954B;
+    --stamp:#E27C61;
+    --steel:#82B6C4;
+    --steel-soft:rgba(130,182,196,.16);
+    --accent-soft:rgba(224,149,75,.18);
+    --stamp-soft:rgba(226,124,97,.16);
+    --shadow:rgba(0,0,0,.4);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo',system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+  a{color:var(--steel);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 clamp(1.25rem,4vw,2.5rem);}
+
+  .barcode{
+    height:22px;
+    background-image:repeating-linear-gradient(90deg,
+      var(--ink) 0 2px, transparent 2px 5px,
+      var(--ink) 5px 6px, transparent 6px 12px,
+      var(--ink) 12px 15px, transparent 15px 20px,
+      var(--ink) 20px 22px, transparent 22px 29px,
+      var(--ink) 29px 30px, transparent 30px 36px
+    );
+    background-size:136px 100%;
+    opacity:.85;
+  }
+  :root:not([data-theme="light"]) .barcode{opacity:.7;}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    padding:clamp(2rem,5vw,3.5rem) 0 0;
+    animation:rise .6s ease-out both;
+  }
+  @keyframes rise{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+
+  .hero-top{
+    display:flex;
+    gap:1.8rem;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap-reverse;
+  }
+  .hero-text{flex:1 1 320px; min-width:0;}
+  .id-badge{
+    flex:0 0 128px;
+    width:128px;
+    border:1.5px solid var(--ink);
+    padding:6px;
+    background:var(--paper-raised);
+    box-shadow:4px 4px 0 var(--shadow);
+  }
+  .id-badge img{
+    width:100%;
+    height:auto;
+    aspect-ratio:341/512;
+    object-fit:cover;
+    display:block;
+    filter:grayscale(1) contrast(1.06);
+  }
+  .id-badge .cap{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.6rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    text-align:center;
+    color:var(--ink-soft);
+    line-height:1.4;
+    padding-top:.5rem;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .awb-caption{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.68rem;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    padding:.45rem 0 1.6rem;
+  }
+
+  h1.name{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:900;
+    text-transform:uppercase;
+    font-size:clamp(3.1rem,9.5vw,7rem);
+    line-height:.92;
+    letter-spacing:.01em;
+    margin:.3rem 0 .1rem;
+    text-wrap:balance;
+  }
+  p.role{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:600;
+    font-size:clamp(1.15rem,2.6vw,1.6rem);
+    color:var(--steel);
+    margin:0 0 1.9rem;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+  }
+
+  .manifest-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    margin-bottom:2.6rem;
+  }
+  .manifest-field{
+    padding:.9rem 1.4rem .9rem 0;
+    margin-right:1.4rem;
+    border-right:1px dashed var(--line);
+    flex:0 1 auto;
+  }
+  .manifest-field:last-child{border-right:none;}
+  .manifest-field dt{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.65rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 .3rem;
+  }
+  .manifest-field dd{
+    margin:0;
+    font-size:.98rem;
+    font-weight:600;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:3.2rem 0;}
+  section + section{border-top:1px dashed var(--line);}
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:.9rem;
+    margin-bottom:1.6rem;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.85rem;
+    color:var(--accent);
+    font-weight:600;
+  }
+  h2{
+    font-family:'Big Shoulders Display',sans-serif;
+    text-transform:uppercase;
+    font-weight:800;
+    font-size:clamp(1.5rem,3.4vw,2.15rem);
+    letter-spacing:.01em;
+    margin:0;
+    text-wrap:balance;
+  }
+
+  .lede{
+    max-width:62ch;
+    font-size:1.05rem;
+    line-height:1.65;
+    color:var(--ink);
+  }
+  .lede + .lede{margin-top:1rem;}
+
+  /* ---------- Formação & Experiência ---------- */
+  .dossier{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1.5rem;
+  }
+  @media (max-width:640px){ .dossier{grid-template-columns:1fr;} }
+  .dossier-entry{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    padding:1.4rem 1.5rem;
+  }
+  .dossier-entry .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.66rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--steel);
+    display:block;
+    margin-bottom:.6rem;
+  }
+  .dossier-entry h3{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-size:1.35rem;
+    font-weight:700;
+    margin:0 0 .3rem;
+    text-wrap:balance;
+  }
+  .dossier-entry .org{
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:.6rem;
+  }
+  .status-pill{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.66rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:.22rem .55rem;
+    border:1.5px solid var(--accent);
+    color:var(--accent);
+    transform:rotate(-2deg);
+  }
+
+  /* ---------- Projects ---------- */
+  .manifest-list{display:flex; flex-direction:column;}
+  .project{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:1.6rem;
+    padding:1.9rem 0;
+    border-top:1px dashed var(--line);
+  }
+  .project:first-child{border-top:none;}
+  @media (max-width:620px){
+    .project{grid-template-columns:1fr; gap:.8rem;}
+  }
+  .project-id{
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .project-id .num{
+    display:block;
+    font-size:1.05rem;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:.7rem;
+  }
+  .stamp{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.63rem;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    padding:.28rem .5rem;
+    border:1.5px solid var(--stamp);
+    color:var(--stamp);
+    transform:rotate(-3deg);
+    white-space:nowrap;
+  }
+  .stamp.done{border-color:var(--steel); color:var(--steel);}
+  .stamp.wip{border-color:var(--accent); color:var(--accent);}
+
+  .project-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:.7rem 1rem;
+    margin-bottom:.55rem;
+  }
+  .project h3{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-size:1.7rem;
+    font-weight:700;
+    margin:0;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+  }
+  .project .kind{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .project p{
+    margin:0 0 .85rem;
+    line-height:1.6;
+    max-width:64ch;
+  }
+  .metric{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.82rem;
+    color:var(--stamp);
+    background:var(--stamp-soft);
+    padding:.3rem .6rem;
+    margin-bottom:.85rem;
+  }
+  .stack{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem;
+    margin-bottom:.7rem;
+  }
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    padding:.25rem .55rem;
+    background:var(--steel-soft);
+    color:var(--steel);
+    border:1px solid transparent;
+  }
+  .repo-link{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.78rem;
+    text-decoration:none;
+    border-bottom:1px solid var(--steel);
+  }
+  .repo-link:hover{color:var(--accent); border-color:var(--accent);}
+  .repo-private{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.78rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Tools manifest ---------- */
+  .tools-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1.5rem;
+  }
+  .tool-cat dt{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.68rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:.6rem;
+  }
+  .tool-cat dd{
+    margin:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem;
+  }
+
+  /* ---------- Footer / destination ---------- */
+  footer{padding:2.6rem 0 3rem;}
+  .dest-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1.8rem 2.6rem;
+    margin-bottom:1.8rem;
+  }
+  .dest-field dt{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.65rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:.3rem;
+  }
+  .dest-field dd{
+    margin:0;
+    font-weight:600;
+    font-size:1rem;
+  }
+  .dest-field a{
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1.5px solid var(--accent);
+  }
+  .dest-field a:hover{color:var(--accent);}
+  .fine{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.68rem;
+    color:var(--ink-soft);
+    margin-top:1.6rem;
+  }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-text">
+        <div class="eyebrow">Manifesto de carreira · dossiê de logística, dados e automação</div>
+        <h1 class="name">Clayton Andrade</h1>
+        <p class="role">Logística &amp; Dados · Automação e Análise com Python, SQL e Excel</p>
+      </div>
+      <div class="id-badge">
+        <img src="data:image/jpeg;base64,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" alt="Foto de Clayton Andrade">
+        <div class="cap">ID CA&ndash;01<br>Logística &amp; Dados</div>
+      </div>
+    </div>
+
+    <dl class="manifest-strip">
+      <div class="manifest-field">
+        <dt>Base</dt>
+        <dd>São Paulo, SP</dd>
+      </div>
+      <div class="manifest-field">
+        <dt>Formação</dt>
+        <dd>Eng. da Computação — UNIVESP (4º sem.)</dd>
+      </div>
+      <div class="manifest-field">
+        <dt>Foco</dt>
+        <dd>Análise de dados &amp; automação</dd>
+      </div>
+      <div class="manifest-field">
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/Clayyton36" style="color:var(--ink); border-bottom:1.5px solid var(--accent); text-decoration:none;">Clayyton36</a></dd>
+      </div>
+      <div class="manifest-field">
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/clayton-silva-andrade" target="_blank" rel="noopener" style="color:var(--ink); border-bottom:1.5px solid var(--accent); text-decoration:none;">clayton-silva-andrade</a></dd>
+      </div>
+    </dl>
+  </header>
+
+  <section id="perfil">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Perfil</h2>
+    </div>
+    <p class="lede">Clayton coordena a logística da Aeromaxx, uma empresa que vende em múltiplos marketplaces, e está se formando em Engenharia da Computação pela UNIVESP. Dos dois lados da mesa, ele resolve o mesmo tipo de problema: fluxos que ainda dependem de gente lançando dado manualmente, planilha fora de padrão, decisão sem histórico registrado.</p>
+    <p class="lede">Hoje o foco é análise de dados: transformar o que a operação gera — notas fiscais, estoque, compras, devoluções — em informação organizada, confiável e pronta para decisão, unindo a visão de negócio da logística com Python, SQL e Excel.</p>
+    <p class="lede">A resposta, nos dois casos, tem sido a mesma — sentar e escrever o sistema que falta. Os projetos abaixo nasceram de operações reais que ele coordena: entrada de nota fiscal, devolução de produto, catálogo de loja, cadastro social — e um app próprio de saúde, feito para cobrar a si mesmo todos os dias. Nenhum foi feito como exercício de curso.</p>
+  </section>
+
+  <section id="formacao-experiencia">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Formação &amp; Experiência</h2>
+    </div>
+    <div class="dossier">
+      <div class="dossier-entry">
+        <span class="tag">Formação acadêmica</span>
+        <h3>Bacharelado em Engenharia da Computação</h3>
+        <div class="org">UNIVESP — Universidade Virtual do Estado de São Paulo</div>
+        <div class="org" style="margin-top:-.35rem; font-size:.85rem;">4º semestre · previsão de conclusão em jul/2029</div>
+        <span class="status-pill">Em andamento</span>
+      </div>
+      <div class="dossier-entry">
+        <span class="tag">Experiência profissional</span>
+        <h3>Coordenador Logístico</h3>
+        <div class="org">Aeromaxx — desde dezembro de 2022</div>
+        <div class="org" style="margin-top:-.35rem; font-size:.85rem;">Auxiliar Logístico → Coordenador Logístico</div>
+        <span class="status-pill" style="margin-bottom:.9rem;">Atual</span>
+        <p style="margin:.9rem 0 0; font-size:.92rem; line-height:1.55; color:var(--ink);">Dá entrada em notas fiscais no recebimento de mercadorias, coordena a equipe de separação e embalagem e analisa os dados das notas fiscais de fornecedores em planilha e faz o fechamento mensal dos controles de compras e de chegada de notas para análise — origem direta dos projetos NFE–03 e NFE–04.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Projetos</h2>
+    </div>
+
+    <div class="manifest-list">
+
+      <article class="project">
+        <div class="project-id">
+          <span class="num">LOG–01</span>
+          <span class="stamp wip">Em desenvolvimento</span>
+        </div>
+        <div>
+          <div class="project-head">
+            <h3>LogOS</h3>
+            <span class="kind">Aplicativo desktop</span>
+          </div>
+          <p>Sistema para a Aeromaxx controlar devoluções de produtos vindas de múltiplos marketplaces. Cobre o fluxo completo — recebimento, análise de condição e decisão (estoque, troca ou descarte) — com dashboard e relatórios exportáveis, sobre uma arquitetura em camadas (UI → Controllers → Repositories → PostgreSQL na nuvem). Primeiro módulo de um Hub Logístico modular planejado para a empresa.</p>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">PySide6 / Qt</span><span class="chip">PostgreSQL (Neon)</span><span class="chip">openpyxl</span>
+          </div>
+          <a class="repo-link" href="https://github.com/Clayyton36/LogOS" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-id">
+          <span class="num">ECM–02</span>
+          <span class="stamp wip">Em desenvolvimento</span>
+        </div>
+        <div>
+          <div class="project-head">
+            <h3>AMISTSTORE</h3>
+            <span class="kind">Aplicação web full-stack</span>
+          </div>
+          <p>Loja virtual própria (single-vendor) com painel administrativo para cadastro de produtos, upload de imagens e fechamento de compra via WhatsApp — sem gateway de pagamento por enquanto. Construída como base white-label: nome, logo e credenciais isolados por variáveis de ambiente e banco de dados, para reaproveitar em outros clientes.</p>
+          <div class="stack">
+            <span class="chip">Next.js 16</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Vercel Blob</span>
+          </div>
+          <span class="repo-private">🔒 Repositório privado</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-id">
+          <span class="num">NFE–03</span>
+          <span class="stamp done">Concluído</span>
+        </div>
+        <div>
+          <div class="project-head">
+            <h3>Automação de Notas Fiscais XML</h3>
+            <span class="kind">Script de automação</span>
+          </div>
+          <p>Lê em lote arquivos XML de Notas Fiscais Eletrônicas (NF-e) e monta automaticamente uma planilha Excel formatada — valores em real, cores, bordas, alinhamento — pronta para uso contábil ou financeiro.</p>
+          <span class="metric">≈95% menos tempo no processo, sem erro de digitação</span>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">xmltodict</span><span class="chip">openpyxl</span>
+          </div>
+          <a class="repo-link" href="https://github.com/Clayyton36/automacao-notas-fiscais-xml" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-id">
+          <span class="num">NFE–04</span>
+          <span class="stamp wip">Em uso interno</span>
+        </div>
+        <div>
+          <div class="project-head">
+            <h3>Aeromaxx NF Manager</h3>
+            <span class="kind">Aplicativo desktop (Windows)</span>
+          </div>
+          <p>Evolução do processamento de NF-e da Aeromaxx: dashboard com estatísticas, detecção automática de notas duplicadas e relatório mensal segmentado por aba. Empacotado como instalador Windows (PyInstaller + Inno Setup), para rodar sem depender de Python instalado na máquina.</p>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">Tkinter</span><span class="chip">openpyxl</span><span class="chip">SQLite</span><span class="chip">PyInstaller</span>
+          </div>
+          <span class="repo-private">🔒 Repositório privado</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-id">
+          <span class="num">SOC–05</span>
+          <span class="stamp">Protótipo</span>
+        </div>
+        <div>
+          <div class="project-head">
+            <h3>Sistema de Controle de Leite</h3>
+            <span class="kind">Aplicação web</span>
+          </div>
+          <p>Gestão de um programa social de distribuição de leite: cadastro de moradores por NIS e registro de entregas, com totais consolidados por data de entrega.</p>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">Django</span>
+          </div>
+          <a class="repo-link" href="https://github.com/Clayyton36/sistema-controle-leite" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-id">
+          <span class="num">APP–06</span>
+          <span class="stamp done">Em uso</span>
+        </div>
+        <div>
+          <div class="project-head">
+            <h3>Despertar</h3>
+            <span class="kind">Aplicativo Android</span>
+          </div>
+          <p>App gamificado de saúde e hábitos, inspirado no "Sistema" de Solo Leveling: o jogador sobe de nível e de rank (E → S) cumprindo missões diárias de água, refeições, sono, exercícios e passos. Tem lembretes por notificação, desafios de jejum intermitente, contador de passos via Health Connect com cálculo de calorias, registro de treinos em casa e na academia, gráficos de evolução, 27 conquistas, penalidades por missão perdida e backup dos dados. Depois de uma semana de uso real, ganhou registro de refeições com contagem de calorias, missões semanais e uma "Dungeon" de fim de semana em rodízio, sons do Sistema sintetizados pelo próprio projeto e um avatar em SVG que evolui a cada rank. Funciona offline e é distribuído como APK pelo EAS Build.</p>
+          <span class="metric">Semana de teste em uso diário: zero bugs, 4 novidades entregues</span>
+          <div class="stack">
+            <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">TypeScript</span><span class="chip">Expo Router</span><span class="chip">Health Connect</span><span class="chip">SVG</span><span class="chip">expo-audio</span><span class="chip">EAS Build</span>
+          </div>
+          <a class="repo-link" href="https://github.com/Clayyton36/despertar" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-id">
+          <span class="num">APP–07</span>
+          <span class="stamp done">Em uso</span>
+        </div>
+        <div>
+          <div class="project-head">
+            <h3>Agenda Larissa Cílios</h3>
+            <span class="kind">Aplicação web</span>
+          </div>
+          <p>Sistema de gestão para o negócio de extensão de cílios da minha irmã, que estava começando e controlava tudo no caderno. Agenda de clientes e serviços, Pix com QR Code gerado automaticamente, controle de caixa (entradas e saídas), controle de estoque de insumos, login com senha e backup dos dados. Publicado online em hospedagem gratuita e usado por ela no celular.</p>
+          <span class="metric">Projeto real, com usuária real, do zero ao ar em um dia</span>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQLite</span><span class="chip">PythonAnywhere</span>
+          </div>
+          <a class="repo-link" href="https://github.com/Clayyton36/agenda-larissa" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="ferramentas">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Manifesto de ferramentas</h2>
+    </div>
+    <div class="tools-grid">
+      <dl class="tool-cat">
+        <dt>Análise de dados</dt>
+        <dd><span class="chip">Excel</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">openpyxl</span><span class="chip">xmltodict</span></dd>
+      </dl>
+      <dl class="tool-cat">
+        <dt>Linguagens</dt>
+        <dd><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">SQL</span></dd>
+      </dl>
+      <dl class="tool-cat">
+        <dt>Frameworks &amp; Bibliotecas</dt>
+        <dd><span class="chip">PySide6 / Qt</span><span class="chip">Django</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">React Native / Expo</span><span class="chip">Tailwind CSS</span><span class="chip">Prisma</span></dd>
+      </dl>
+      <dl class="tool-cat">
+        <dt>Dados &amp; Infra</dt>
+        <dd><span class="chip">SQLite</span><span class="chip">PostgreSQL</span><span class="chip">Vercel</span><span class="chip">Vercel Blob</span><span class="chip">AsyncStorage</span></dd>
+      </dl>
+      <dl class="tool-cat">
+        <dt>Empacotamento &amp; Versionamento</dt>
+        <dd><span class="chip">PyInstaller</span><span class="chip">Inno Setup</span><span class="chip">EAS Build</span><span class="chip">Git / GitHub</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Destinatário</h2>
+    </div>
+    <dl class="dest-grid">
+      <div class="dest-field">
+        <dt>E-mail</dt>
+        <dd><a href="mailto:claytona782@gmail.com">claytona782@gmail.com</a></dd>
+      </div>
+      <div class="dest-field">
+        <dt>WhatsApp</dt>
+        <dd><a href="https://wa.me/5511964888271" target="_blank" rel="noopener">+55 11 96488-8271</a></dd>
+      </div>
+      <div class="dest-field">
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/Clayyton36" target="_blank" rel="noopener">github.com/Clayyton36</a></dd>
+      </div>
+      <div class="dest-field">
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/clayton-silva-andrade" target="_blank" rel="noopener">linkedin.com/in/clayton-silva-andrade</a></dd>
+      </div>
+      <div class="dest-field">
+        <dt>Formação</dt>
+        <dd>Eng. da Computação — UNIVESP (4º sem., conclusão prevista jul/2029)</dd>
+      </div>
+      <div class="dest-field">
+        <dt>Atuação</dt>
+        <dd>Coordenador Logístico — Aeromaxx (desde dez/2022)</dd>
+      </div>
+    </dl>
+    <div class="barcode" role="presentation"></div>
+    <div class="fine">AWB Nº CA·ENGCOMP·2026 — ROTA: LOGÍSTICA → SOFTWARE</div>
+  </footer>
+</div>
+
+</body></html>
